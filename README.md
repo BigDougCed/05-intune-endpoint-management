@@ -1,0 +1,53 @@
+# 05 – Intune Endpoint Management
+
+![CI](https://github.com/BigDougCed/05-intune-endpoint-management/actions/workflows/ci.yml/badge.svg)
+
+> 🇩🇪 **Kurzfassung:** Verwaltung von Windows-11-Geräten mit **Microsoft Intune**: automatische Registrierung (Entra Join), Compliance-Richtlinien, Konfigurationsprofile (Settings Catalog), **BitLocker**, Windows-Update-Ringe, Softwareverteilung (Win32-App 7-Zip, Microsoft 365 Apps) und **Windows Autopilot**. Inklusive Compliance-Bericht per Microsoft Graph und Win32-Paket mit Install-/Uninstall-/Erkennungsskript.
+
+Uses the tenant from [project 04](https://github.com/BigDougCed/04-m365-entra-id) and a Windows 11 VM from [project 01](https://github.com/BigDougCed/01-homelab-build) (Hyper-V with a virtual TPM).
+
+## 🎯 Scenario
+NordLicht's new laptops should be **ready for work straight out of the box**: the user signs in with their company account, and Intune installs apps, encrypts the disk, applies security settings and reports whether the device is compliant. Conditional Access (CA005 in project 04) only lets compliant devices open company data.
+
+## 🧱 What's configured
+| Area | Configuration | Guide |
+|---|---|---|
+| Enrollment | Automatic MDM enrollment for `GG_AllStaff`, Entra join, enrollment restrictions (Windows only, no personal devices) | [docs/01-enrollment.md](docs/01-enrollment.md) |
+| Compliance | `WIN-Compliance-Baseline`: BitLocker, Secure Boot, Defender on, firewall, min. OS build, password; mark non-compliant after 1 day, e-mail the user | [docs/02-compliance-config.md](docs/02-compliance-config.md) |
+| Configuration | Settings Catalog: screen lock 10 min, Edge homepage, OneDrive Known Folder Move, block USB storage, Windows LAPS | [docs/02-compliance-config.md](docs/02-compliance-config.md) |
+| Encryption | Endpoint security › Disk encryption: BitLocker silent, recovery key escrowed to Entra ID | [docs/02-compliance-config.md](docs/02-compliance-config.md) |
+| Updates | Update rings: `Ring0-IT` (0 days deferral), `Ring1-Pilot` (3 days), `Ring2-Broad` (7 days) | [docs/02-compliance-config.md](docs/02-compliance-config.md) |
+| Apps | Microsoft 365 Apps (required), Company Portal, **7-Zip as Win32 app** (required), Adobe Reader from Store (available) | [docs/03-apps.md](docs/03-apps.md) |
+| Autopilot | Hardware hash upload, deployment profile "NordLicht-UserDriven", Enrollment Status Page | [docs/04-autopilot.md](docs/04-autopilot.md) |
+
+## 🧩 Code in this repo
+| Path | Purpose |
+|---|---|
+| [`apps/7-Zip/`](apps/7-Zip/) | Win32 app package: `Install.ps1`, `Uninstall.ps1`, `Detect.ps1` + packaging notes |
+| [`remediations/`](remediations/) | Detection/remediation pair: makes sure the time zone is *W. Europe Standard Time* |
+| [`scripts/Get-IntuneComplianceReport.ps1`](scripts/Get-IntuneComplianceReport.ps1) | Graph report: non-compliant, not encrypted, not synced for 7+ days, exported to CSV |
+| [`scripts/Get-AutopilotHash.ps1`](scripts/Get-AutopilotHash.ps1) | Collects the Autopilot hardware hash on a device |
+
+## ✅ Proof
+- [ ] Windows 11 VM in *Devices › Windows* with compliance "Compliant" → `screenshots/device-compliant.png`
+- [ ] Compliance policy settings → `screenshots/compliance-policy.png`
+- [ ] BitLocker recovery key visible in Entra (device › BitLocker keys) → `screenshots/bitlocker-key.png`
+- [ ] 7-Zip app: install status "Installed" → `screenshots/win32-app.png`
+- [ ] Company Portal on the client → `screenshots/company-portal.png`
+- [ ] Autopilot device + profile assigned → `screenshots/autopilot.png`
+- [ ] Output of `Get-IntuneComplianceReport.ps1` → `screenshots/compliance-report.png`
+
+## 🧪 Help desk scenarios practised
+| Ticket | Steps |
+|---|---|
+| "My laptop says it's not compliant, I can't open Outlook" | Intune › device › *Device compliance* → which setting fails? Often: BitLocker not finished or pending reboot → Company Portal › *Check status* / Settings › Accounts › Access work or school › *Sync* |
+| "App didn't install" | Device › *Managed apps* → error code; on the client: `C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\IntuneManagementExtension.log` |
+| "BitLocker recovery screen after BIOS update" | Verify identity → Intune/Entra device › *Recovery keys* → read the 48-digit key (shown key ID must match) |
+| "Laptop stolen" | Intune › device › **Wipe**, revoke user sessions (project 04), document the incident |
+| Lost local admin password | Windows LAPS: Intune › device › *Local admin password* |
+
+## 🧰 Skills shown
+Microsoft Intune · Entra join · compliance & configuration profiles · Settings Catalog · BitLocker · Windows LAPS · update rings · Win32 app packaging (IntuneWinAppUtil) · Windows Autopilot · Remediations · Microsoft Graph PowerShell
+
+---
+← [04 M365 & Entra ID](https://github.com/BigDougCed/04-m365-entra-id) · [Portfolio](https://github.com/BigDougCed) · [06 Help desk ticketing](https://github.com/BigDougCed/06-helpdesk-ticketing-zammad) →
