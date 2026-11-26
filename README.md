@@ -1,15 +1,16 @@
-# 05 – Intune Endpoint Management
+<p align="center"><img src="assets/banner.svg" alt="Intune Endpoint Management" width="100%"></p>
 
-![CI](https://github.com/BigDougCed/05-intune-endpoint-management/actions/workflows/ci.yml/badge.svg)
+<p align="center"><a href="https://github.com/BigDougCed/05-intune-endpoint-management/actions/workflows/ci.yml"><img src="https://github.com/BigDougCed/05-intune-endpoint-management/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Intune-0078D4?style=flat-square&logo=microsoft&logoColor=white" alt="Intune"> <img src="https://img.shields.io/badge/Autopilot-0078D4?style=flat-square&logo=windows11&logoColor=white" alt="Autopilot"> <img src="https://img.shields.io/badge/Windows_11-0078D4?style=flat-square&logo=windows11&logoColor=white" alt="Windows 11"> <img src="https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white" alt="PowerShell"></p>
 
-> 🇩🇪 **Kurzfassung:** Verwaltung von Windows-11-Geräten mit **Microsoft Intune**: automatische Registrierung (Entra Join), Compliance-Richtlinien, Konfigurationsprofile (Settings Catalog), **BitLocker**, Windows-Update-Ringe, Softwareverteilung (Win32-App 7-Zip, Microsoft 365 Apps) und **Windows Autopilot**. Inklusive Compliance-Bericht per Microsoft Graph und Win32-Paket mit Install-/Uninstall-/Erkennungsskript.
+> [!NOTE]
+> **Kurzfassung (DE):** Verwaltung von Windows-11-Geräten mit **Microsoft Intune**: automatische Registrierung (Entra Join), Compliance-Richtlinien, Konfigurationsprofile (Settings Catalog), **BitLocker**, Windows-Update-Ringe, Softwareverteilung (Win32-App 7-Zip, Microsoft 365 Apps) und **Windows Autopilot**. Inklusive Compliance-Bericht per Microsoft Graph und Win32-Paket mit Install-/Uninstall-/Erkennungsskript.
 
 Uses the tenant from [project 04](https://github.com/BigDougCed/04-m365-entra-id) and a Windows 11 VM from [project 01](https://github.com/BigDougCed/01-homelab-build) (Hyper-V with a virtual TPM).
 
-## 🎯 Scenario
+## Scenario
 NordLicht's new laptops should be **ready for work straight out of the box**: the user signs in with their company account, and Intune installs apps, encrypts the disk, applies security settings and reports whether the device is compliant. Conditional Access (CA005 in project 04) only lets compliant devices open company data.
 
-## 🧱 What's configured
+## What's configured
 | Area | Configuration | Guide |
 |---|---|---|
 | Enrollment | Automatic MDM enrollment for `GG_AllStaff`, Entra join, enrollment restrictions (Windows only, no personal devices) | [docs/01-enrollment.md](docs/01-enrollment.md) |
@@ -20,7 +21,7 @@ NordLicht's new laptops should be **ready for work straight out of the box**: th
 | Apps | Microsoft 365 Apps (required), Company Portal, **7-Zip as Win32 app** (required), Adobe Reader from Store (available) | [docs/03-apps.md](docs/03-apps.md) |
 | Autopilot | Hardware hash upload, deployment profile "NordLicht-UserDriven", Enrollment Status Page | [docs/04-autopilot.md](docs/04-autopilot.md) |
 
-## 🧩 Code in this repo
+## Code in this repo
 | Path | Purpose |
 |---|---|
 | [`apps/7-Zip/`](apps/7-Zip/) | Win32 app package: `Install.ps1`, `Uninstall.ps1`, `Detect.ps1` + packaging notes |
@@ -28,7 +29,7 @@ NordLicht's new laptops should be **ready for work straight out of the box**: th
 | [`scripts/Get-IntuneComplianceReport.ps1`](scripts/Get-IntuneComplianceReport.ps1) | Graph report: non-compliant, not encrypted, not synced for 7+ days, exported to CSV |
 | [`scripts/Get-AutopilotHash.ps1`](scripts/Get-AutopilotHash.ps1) | Collects the Autopilot hardware hash on a device |
 
-## ✅ Proof
+## Lab evidence
 - [ ] Windows 11 VM in *Devices › Windows* with compliance "Compliant" → `screenshots/device-compliant.png`
 - [ ] Compliance policy settings → `screenshots/compliance-policy.png`
 - [ ] BitLocker recovery key visible in Entra (device › BitLocker keys) → `screenshots/bitlocker-key.png`
@@ -37,7 +38,7 @@ NordLicht's new laptops should be **ready for work straight out of the box**: th
 - [ ] Autopilot device + profile assigned → `screenshots/autopilot.png`
 - [ ] Output of `Get-IntuneComplianceReport.ps1` → `screenshots/compliance-report.png`
 
-## 🧪 Help desk scenarios practised
+## Help desk scenarios practised
 | Ticket | Steps |
 |---|---|
 | "My laptop says it's not compliant, I can't open Outlook" | Intune › device › *Device compliance* → which setting fails? Often: BitLocker not finished or pending reboot → Company Portal › *Check status* / Settings › Accounts › Access work or school › *Sync* |
@@ -46,8 +47,9 @@ NordLicht's new laptops should be **ready for work straight out of the box**: th
 | "Laptop stolen" | Intune › device › **Wipe**, revoke user sessions (project 04), document the incident |
 | Lost local admin password | Windows LAPS: Intune › device › *Local admin password* |
 
-## 🧰 Skills shown
+## Skills shown
 Microsoft Intune · Entra join · compliance & configuration profiles · Settings Catalog · BitLocker · Windows LAPS · update rings · Win32 app packaging (IntuneWinAppUtil) · Windows Autopilot · Remediations · Microsoft Graph PowerShell
 
 ---
-← [04 M365 & Entra ID](https://github.com/BigDougCed/04-m365-entra-id) · [Portfolio](https://github.com/BigDougCed) · [06 Help desk ticketing](https://github.com/BigDougCed/06-helpdesk-ticketing-zammad) →
+
+<p align="center"><sub><a href="https://github.com/BigDougCed/04-m365-entra-id">04 M365 &amp; Entra ID</a> &nbsp;·&nbsp; <a href="https://github.com/BigDougCed">Portfolio</a> &nbsp;·&nbsp; <a href="https://github.com/BigDougCed/06-helpdesk-ticketing-zammad">06 Help desk ticketing</a></sub></p>
