@@ -2,6 +2,10 @@
 
 <p align="center"><a href="https://github.com/BigDougCed/05-intune-endpoint-management/actions/workflows/ci.yml"><img src="https://github.com/BigDougCed/05-intune-endpoint-management/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Intune-0078D4?style=flat-square&logo=microsoft&logoColor=white" alt="Intune"> <img src="https://img.shields.io/badge/Autopilot-0078D4?style=flat-square&logo=windows11&logoColor=white" alt="Autopilot"> <img src="https://img.shields.io/badge/Windows_11-0078D4?style=flat-square&logo=windows11&logoColor=white" alt="Windows 11"> <img src="https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white" alt="PowerShell"></p>
 
+> [!IMPORTANT]
+> **Status: in progress.** The design and documentation are prepared, but this project is not built in my lab yet. I'm adding real results and screenshots as I complete each part (target: December 2026).
+> *DE: In Arbeit – Ergebnisse und Screenshots folgen.*
+
 > [!NOTE]
 > **Kurzfassung (DE):** Verwaltung von Windows-11-Geräten mit **Microsoft Intune**: automatische Registrierung (Entra Join), Compliance-Richtlinien, Konfigurationsprofile (Settings Catalog), **BitLocker**, Windows-Update-Ringe, Softwareverteilung (Win32-App 7-Zip, Microsoft 365 Apps) und **Windows Autopilot**. Inklusive Compliance-Bericht per Microsoft Graph und Win32-Paket mit Install-/Uninstall-/Erkennungsskript.
 
