@@ -2,7 +2,7 @@
 
 | File | Role |
 |---|---|
-| `Install.ps1` | Silent MSI install, log in `C:\ProgramData\NordLicht\Logs`, returns msiexec exit code |
+| `Install.ps1` | Silent MSI install, log in `C:\ProgramData\Northwind\Logs`, returns msiexec exit code |
 | `Uninstall.ps1` | Finds the 7-Zip MSI product code in the registry and removes it (version-independent) |
 | `Detect.ps1` | Custom detection: `7z.exe` exists and version ≥ minimum, writes to STDOUT |
 | `source/` | Put `7z-x64.msi` here before packaging (not committed: see `.gitignore`) |

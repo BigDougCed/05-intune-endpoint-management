@@ -2,11 +2,11 @@
 .SYNOPSIS
     Intune Win32 install script for 7-Zip (x64 MSI). Runs as SYSTEM.
 .DESCRIPTION
-    Installs 7z-x64.msi silently, writes a log to C:\ProgramData\NordLicht\Logs and
+    Installs 7z-x64.msi silently, writes a log to C:\ProgramData\Northwind\Logs and
     passes the msiexec exit code back to Intune (0 / 3010 / 1641 = success).
 #>
 $ErrorActionPreference = 'Stop'
-$logDir = Join-Path $env:ProgramData 'NordLicht\Logs'
+$logDir = Join-Path $env:ProgramData 'Northwind\Logs'
 New-Item -Path $logDir -ItemType Directory -Force | Out-Null
 $log = Join-Path $logDir '7-Zip-install.log'
 

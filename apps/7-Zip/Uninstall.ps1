@@ -4,7 +4,7 @@
     (so it works for any 7-Zip MSI version) and removes it silently.
 #>
 $ErrorActionPreference = 'Stop'
-$logDir = Join-Path $env:ProgramData 'NordLicht\Logs'
+$logDir = Join-Path $env:ProgramData 'Northwind\Logs'
 New-Item -Path $logDir -ItemType Directory -Force | Out-Null
 $log = Join-Path $logDir '7-Zip-uninstall.log'
 

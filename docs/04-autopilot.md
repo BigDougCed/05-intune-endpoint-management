@@ -13,7 +13,7 @@ In production the hardware vendor or reseller registers devices directly.
 ## 2. Dynamic device group
 `DYN_Autopilot_Devices`, rule: `(device.devicePhysicalIDs -any (_ -startsWith "[ZTDId]"))`
 
-## 3. Deployment profile `NordLicht-UserDriven`
+## 3. Deployment profile `Northwind-UserDriven`
 | Setting | Value |
 |---|---|
 | Deployment mode | User-driven |
@@ -29,7 +29,7 @@ Show app and profile installation progress; block device use until **Microsoft 3
 
 ## 5. Test
 1. Reset the VM: *Settings › System › Recovery › Reset this PC* (or a clean checkpoint before OOBE)
-2. OOBE shows "Welcome to NordLicht Handel GmbH" (company branding from project 04)
+2. OOBE shows "Welcome to Northwind Handel GmbH" (company branding from project 04)
 3. Sign in → ESP → desktop with all apps, BitLocker enabled, device named `NL-<serial>`
 
 Troubleshooting: `mdmdiagnosticstool.exe -area Autopilot -cab C:\Temp\autopilot.cab`, and the Autopilot event log *Microsoft-Windows-ModernDeployment-Diagnostics-Provider*.

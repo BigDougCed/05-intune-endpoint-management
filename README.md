@@ -8,7 +8,7 @@
 Uses the tenant from [project 04](https://github.com/BigDougCed/04-m365-entra-id) and a Windows 11 VM from [project 01](https://github.com/BigDougCed/01-homelab-build) (Hyper-V with a virtual TPM).
 
 ## Scenario
-NordLicht's new laptops should be **ready for work straight out of the box**: the user signs in with their company account, and Intune installs apps, encrypts the disk, applies security settings and reports whether the device is compliant. Conditional Access (CA005 in project 04) only lets compliant devices open company data.
+Northwind's new laptops should be **ready for work straight out of the box**: the user signs in with their company account, and Intune installs apps, encrypts the disk, applies security settings and reports whether the device is compliant. Conditional Access (CA005 in project 04) only lets compliant devices open company data.
 
 ## What's configured
 | Area | Configuration | Guide |
@@ -19,7 +19,7 @@ NordLicht's new laptops should be **ready for work straight out of the box**: th
 | Encryption | Endpoint security › Disk encryption: BitLocker silent, recovery key escrowed to Entra ID | [docs/02-compliance-config.md](docs/02-compliance-config.md) |
 | Updates | Update rings: `Ring0-IT` (0 days deferral), `Ring1-Pilot` (3 days), `Ring2-Broad` (7 days) | [docs/02-compliance-config.md](docs/02-compliance-config.md) |
 | Apps | Microsoft 365 Apps (required), Company Portal, **7-Zip as Win32 app** (required), Adobe Reader from Store (available) | [docs/03-apps.md](docs/03-apps.md) |
-| Autopilot | Hardware hash upload, deployment profile "NordLicht-UserDriven", Enrollment Status Page | [docs/04-autopilot.md](docs/04-autopilot.md) |
+| Autopilot | Hardware hash upload, deployment profile "Northwind-UserDriven", Enrollment Status Page | [docs/04-autopilot.md](docs/04-autopilot.md) |
 
 ## Code in this repo
 | Path | Purpose |

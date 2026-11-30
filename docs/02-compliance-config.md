@@ -22,7 +22,7 @@ Tenant setting: *Compliance settings › Mark devices with no compliance policy 
 | Profile | Settings |
 |---|---|
 | `WIN-CFG-Security` | Device Lock › Max inactivity time 10 min · Removable storage: deny write for non-IT · Disable "Store" consumer features |
-| `WIN-CFG-Edge` | Homepage + startup page `https://intranet.nordlicht.internal`, password manager off |
+| `WIN-CFG-Edge` | Homepage + startup page `https://intranet.northwind.internal`, password manager off |
 | `WIN-CFG-OneDrive` | Silently sign in, **Known Folder Move** (Desktop, Documents, Pictures) with tenant ID, Files On-Demand |
 | `WIN-CFG-LAPS` | *Endpoint security › Account protection › Windows LAPS*: backup to Entra ID, 14 characters, rotate every 30 days |
 

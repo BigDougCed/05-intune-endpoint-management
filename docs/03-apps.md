@@ -28,7 +28,7 @@
 
 ## Troubleshooting
 - Client log: `C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\IntuneManagementExtension.log` (open with CMTrace)
-- Install script log: `C:\ProgramData\NordLicht\Logs\7-Zip-install.log` (written by `Install.ps1`)
+- Install script log: `C:\ProgramData\Northwind\Logs\7-Zip-install.log` (written by `Install.ps1`)
 - Force a check-in: Company Portal › Settings › *Sync*, or restart the *Microsoft Intune Management Extension* service
 
 📸 `screenshots/win32-app.png`, `screenshots/company-portal.png`
