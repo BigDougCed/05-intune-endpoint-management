@@ -17,7 +17,7 @@ Intune admin center › *Devices › Enrollment › Windows › Automatic Enroll
 
 ## Enrol the lab VM
 The VM must **not** be joined to the on-prem lab domain for this test, so use a separate VM `NW-WS-003` or reset NW-WS-002.
-1. Windows 11 setup (OOBE) → *Set up for work or school* → sign in as `anna.schmidt@northwind-lab.onmicrosoft.com`
+1. Windows 11 setup (OOBE) → *Set up for work or school* → sign in as `anna.schmidt@northwindlabcka.onmicrosoft.com`
 2. Or on an existing local account: *Settings › Accounts › Access work or school › Connect › Join this device to Microsoft Entra ID*
 3. Check: `dsregcmd /status` → `AzureAdJoined : YES`, and the MDM URL is set
 4. Intune admin center › *Devices › Windows*: the device appears within a few minutes
