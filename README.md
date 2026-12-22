@@ -34,6 +34,7 @@ Northwind's new laptops should be **ready for work straight out of the box**: th
 | [`scripts/Get-AutopilotHash.ps1`](scripts/Get-AutopilotHash.ps1) | Collects the Autopilot hardware hash on a device |
 
 ## Lab evidence
+- [x] Automatic enrollment: MDM user scope **All**, WIP **None** (WIP is retired) → [screenshot](screenshots/auto-enrollment.png)
 - [ ] Windows 11 VM in *Devices › Windows* with compliance "Compliant" → `screenshots/device-compliant.png`
 - [ ] Compliance policy settings → `screenshots/compliance-policy.png`
 - [ ] BitLocker recovery key visible in Entra (device › BitLocker keys) → `screenshots/bitlocker-key.png`
