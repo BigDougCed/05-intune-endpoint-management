@@ -23,9 +23,11 @@ Offline alternative: `.\scripts\Get-AutopilotHash.ps1 -GroupTag NW-Std` → CSV 
 
 ## 2. Dynamic device group
 `DG_Autopilot_NW-Std`, rule: `(device.devicePhysicalIds -any (_ -eq "[OrderID]:NW-Std"))`
-The **group tag** is stored as `[OrderID]` on the device: one tag per device type/department means one profile per tag.
+The **group tag** is stored as `[OrderID]` on the device: one tag per device type/department means one profile per tag. → [group](../screenshots/autopilot-group.png)
 
-## 3. Deployment profile `Northwind-UserDriven`
+Note: the group overview still showed *0 members / processing not started* while the Autopilot list already said **Zugewiesen**: the Autopilot service evaluates the rule on its own; Entra's member count catches up later.
+
+## 3. Deployment profile `Northwind_UserDriven`
 | Setting | Value |
 |---|---|
 | Deployment mode | User-driven |
@@ -36,6 +38,8 @@ The **group tag** is stored as `[OrderID]` on the device: one tag per device typ
 | User account type | **Standard** (not local admin) |
 | Apply device name template | `NW-%RAND:5%` in the lab (VM serials are long); `NW-%SERIAL%` on real hardware (max 15 characters) |
 | Language / region | Operating system default, keyboard automatically configured |
+
+Assigned to `DG_Autopilot_NW-Std` → [profile](../screenshots/autopilot-profile.png). Profile status on the device: **Zugewiesen** (Assigned) → [Autopilot devices](../screenshots/autopilot.png) (serial removed)
 
 ## 4. Enrollment Status Page (ESP)
 Show app and profile installation progress; block device use until **Microsoft 365 Apps, Company Portal and 7-Zip** are installed; timeout 60 min; allow reset on error.

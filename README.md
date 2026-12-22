@@ -41,7 +41,7 @@ Northwind's new laptops should be **ready for work straight out of the box**: th
 - [ ] BitLocker recovery key visible in Entra (device › BitLocker keys) → `screenshots/bitlocker-key.png`
 - [ ] 7-Zip app: install status "Installed" → `screenshots/win32-app.png`
 - [ ] Company Portal on the client → `screenshots/company-portal.png`
-- [ ] Autopilot device + profile assigned → `screenshots/autopilot.png`
+- [x] Dynamic device group `DG_Autopilot_NW-Std` (group tag rule) and deployment profile `Northwind_UserDriven` (user-driven, Entra joined, standard user, name `NW-%RAND:5%`): profile status **Zugewiesen** → [devices](screenshots/autopilot.png) · [profile](screenshots/autopilot-profile.png) · [group](screenshots/autopilot-group.png)
 - [ ] Output of `Get-IntuneComplianceReport.ps1` → `screenshots/compliance-report.png`
 
 ## Help desk scenarios practised
