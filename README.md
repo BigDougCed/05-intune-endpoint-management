@@ -35,6 +35,7 @@ Northwind's new laptops should be **ready for work straight out of the box**: th
 
 ## Lab evidence
 - [x] Automatic enrollment: MDM user scope **All**, WIP **None** (WIP is retired) → [screenshot](screenshots/auto-enrollment.png)
+- [x] New VM `NW-WS-002` (vTPM, Secure Boot) registered in Autopilot from OOBE with `Get-WindowsAutopilotInfo -Online -GroupTag NW-Std` → [screenshot](screenshots/autopilot-import.png) · [details](docs/04-autopilot.md#1-register-the-device-hardware-hash)
 - [ ] Windows 11 VM in *Devices › Windows* with compliance "Compliant" → `screenshots/device-compliant.png`
 - [ ] Compliance policy settings → `screenshots/compliance-policy.png`
 - [ ] BitLocker recovery key visible in Entra (device › BitLocker keys) → `screenshots/bitlocker-key.png`
