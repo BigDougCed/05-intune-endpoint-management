@@ -44,3 +44,9 @@ Same idea as the on-prem GPOs in [project 02](https://github.com/BigDougCed/02-a
 Active hours 07:00–18:00, automatic restart outside active hours. A **feature update policy** pins the Windows 11 version so devices don't upgrade before IT has tested it.
 
 📸 `screenshots/compliance-policy.png`, `screenshots/settings-catalog.png`, `screenshots/bitlocker-key.png`, `screenshots/update-rings.png`
+
+## Lab notes (2026-12-23)
+- The freshly enrolled device showed **Konform** before any policy existed: the tenant default *"Mark devices with no compliance policy assigned as: Compliant"*. Changed to **Not compliant**, otherwise a Conditional Access rule "require compliant device" lets unmanaged-policy devices through.
+- No password rule in the compliance policy: users sign in with a **Windows Hello for Business** PIN, and a password requirement would conflict with it.
+- *Encryption of data storage on device* used instead of the health-attestation *BitLocker* check: it reads the encryption state directly and is more reliable in a Hyper-V VM.
+- Lab grace period **0 days** (immediately non-compliant) to see the effect; production: 1 day plus an e-mail to the user.
