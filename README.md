@@ -36,7 +36,8 @@ Northwind's new laptops should be **ready for work straight out of the box**: th
 ## Lab evidence
 - [x] Automatic enrollment: MDM user scope **All**, WIP **None** (WIP is retired) → [screenshot](screenshots/auto-enrollment.png)
 - [x] New VM `NW-WS-002` (vTPM, Secure Boot) registered in Autopilot from OOBE with `Get-WindowsAutopilotInfo -Online -GroupTag NW-Std` → [screenshot](screenshots/autopilot-import.png) · [details](docs/04-autopilot.md#1-register-the-device-hardware-hash)
-- [ ] Windows 11 VM in *Devices › Windows* with compliance "Compliant" → `screenshots/device-compliant.png`
+- [x] Autopilot run: Anna signs in at OOBE → Entra joined, enrolled, Windows Hello PIN, desktop. `NW-81021` in Intune as **corporate** device with Anna as primary user → [Intune](screenshots/device-enrolled.png) · [desktop](screenshots/autopilot-desktop.png). Error **8018000a** on the first attempt (admin sign-in in OOBE had already enrolled the VM) found and fixed → [details](docs/04-autopilot.md#lab-run-2026-12-2223)
+- [ ] Windows 11 VM in *Devices › Windows* with compliance "Compliant" (after the compliance policy) → `screenshots/device-compliant.png`
 - [ ] Compliance policy settings → `screenshots/compliance-policy.png`
 - [ ] BitLocker recovery key visible in Entra (device › BitLocker keys) → `screenshots/bitlocker-key.png`
 - [ ] 7-Zip app: install status "Installed" → `screenshots/win32-app.png`
