@@ -32,3 +32,28 @@
 - Force a check-in: Company Portal › Settings › *Sync*, or restart the *Microsoft Intune Management Extension* service
 
 📸 `screenshots/win32-app.png`, `screenshots/company-portal.png`
+
+## Lab case: Win32 app stuck at "waiting for install status" (2026-12-28/29)
+**Symptom:** 7-Zip assigned as *Required*, device NW-81021 showed *"Es wird auf den Installationsstatus gewartet"* for hours. *Settings › Access work or school › Info* listed *"Some apps have failed to install: {308f9749-…}: DownloadFailed"*.
+
+**Diagnosis**
+1. The failing ID was **not** 7-Zip (7-Zip's app ID in the Intune URL: `ce26473f-…`), so a second, hidden install had failed.
+2. Neither `C:\Program Files (x86)\Microsoft Intune Management Extension` nor the IME service existed: the **Intune Management Extension**, the agent that installs every Win32 app, was missing. 7-Zip was waiting for it.
+3. *Export management log files* → `MdmDiagReport_RegistryDump.reg` (searched with `Select-String`, never double-clicked: that would import it) → key `EnterpriseDesktopAppManagement\…\MSI\{308f9749-…}`:
+   - `CurrentDownloadUrl` = `…/IntuneWindowsAgent.msi` → the ID **is** the IME
+   - `Status` = `0x1e` (download failed), `LastError` = **`0x80070003`** *"The system cannot find the path specified"*, `DownloadLocation` empty
+4. Root cause: BITS downloads the MSI as SYSTEM into `C:\Windows\System32\config\systemprofile\AppData\Local\mdm`, and that folder did not exist on this fresh install.
+
+**Getting admin rights on a standard-user Autopilot device**
+- LAPS account `.\nw-lapsadmin`: UAC first failed because of a typo (`nw/lapsadmin`), then `runas` returned **1327** *"Account restrictions are preventing this user from signing in"*. `Get-LocalUser` later showed why: `nw-lapsadmin` **Enabled = False**. LAPS rotated its password, but the "enable account" setting of automatic account management had not taken effect → fix in `WIN-CFG-LAPS`: *Automatic Account Management Enable Account = True*.
+- Workaround used: temporary elevation through Intune (*Endpoint security › Account protection › Local user group membership*, `WIN-TEMP-LocalAdmin-Anna`, Administrators, Add (Update), assigned to the Autopilot device group). Works through MDM directly, so it doesn't need the missing IME.
+
+**Fix** (elevated PowerShell as Anna) → [screenshot](../screenshots/ime-fix.png)
+```powershell
+New-Item -ItemType Directory -Force "C:\Windows\System32\config\systemprofile\AppData\Local\mdm"
+# force a fresh attempt: remove the failed MSI enforcement entry
+Remove-Item "HKLM:\SOFTWARE\Microsoft\EnterpriseDesktopAppManagement\S-0-0-00-0000000000-0000000000-000000000-000\MSI\{308f9749-1782-48c3-ab68-61d432024897}" -Recurse
+# back to least privilege in the same session
+Remove-LocalGroupMember -Group Administrators -Member "AzureAD\AnnaSchmidt"
+```
+Then sync. Afterwards the temporary policy was deleted: deleting a *Local user group membership* policy does **not** remove the member, which is why it was removed by command first.
