@@ -57,3 +57,5 @@ Remove-Item "HKLM:\SOFTWARE\Microsoft\EnterpriseDesktopAppManagement\S-0-0-00-00
 Remove-LocalGroupMember -Group Administrators -Member "AzureAD\AnnaSchmidt"
 ```
 Then sync. Afterwards the temporary policy was deleted: deleting a *Local user group membership* policy does **not** remove the member, which is why it was removed by command first.
+
+**Status 29.12.:** after the IME fix, the agent installed and ran `Install.ps1`, which logged *"MSI not found at …\IMECache\ce26473f-…_1\7z-x64.msi"* (exit 1 → Intune **0x80070001**). Install.ps1 now finds any `7z*x64*.msi` and logs the package contents; the app was repackaged and the content replaced, but the install still didn't succeed by the end of the day. **Next steps:** read `C:\ProgramData\Northwind\Logs\7-Zip-install.log` (now lists the files in the package) and `IntuneManagementExtension.log` (search for `ce26473f`), check that Intune shows the new content version, test `Install.ps1` locally as SYSTEM (`psexec -s`).
