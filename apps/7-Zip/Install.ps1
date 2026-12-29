@@ -10,11 +10,13 @@ $logDir = Join-Path $env:ProgramData 'Northwind\Logs'
 New-Item -Path $logDir -ItemType Directory -Force | Out-Null
 $log = Join-Path $logDir '7-Zip-install.log'
 
-$msi = Join-Path $PSScriptRoot '7z-x64.msi'
-if (-not (Test-Path $msi)) {
-    Add-Content $log "$(Get-Date -Format s) ERROR MSI not found at $msi"
+# Accept any 7-Zip x64 MSI name (7z-x64.msi, 7z2409-x64.msi, ...): a wrong file name broke the first lab deployment
+$msiFile = Get-ChildItem -Path $PSScriptRoot -Filter '7z*x64*.msi' -File | Select-Object -First 1
+if (-not $msiFile) {
+    Add-Content $log "$(Get-Date -Format s) ERROR no 7z*x64*.msi in $PSScriptRoot. Files: $((Get-ChildItem $PSScriptRoot).Name -join ', ')"
     exit 1
 }
+$msi = $msiFile.FullName
 
 Add-Content $log "$(Get-Date -Format s) Installing $msi"
 $arguments = @('/i', "`"$msi`"", '/qn', '/norestart', '/l*v', "`"$logDir\7-Zip-msi.log`"")
